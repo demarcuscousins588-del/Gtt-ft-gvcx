@@ -1,0 +1,62 @@
+--------------------------------------------------
+-- AUTO EQUIP BEST ACCESSORIES (LOGIC ONLY)
+--------------------------------------------------
+
+-- INVENTORY DATA (example structure)
+local Accessories = {
+    {
+        Name = "Iron Ring",
+        Strength = 25,
+        Durability = 10,
+        Fruit = 0
+    },
+    {
+        Name = "Fruit Crown",
+        Strength = 5,
+        Durability = 5,
+        Fruit = 30
+    },
+    {
+        Name = "Warrior Cape",
+        Strength = 20,
+        Durability = 20,
+        Fruit = 0
+    },
+    {
+        Name = "Titan Belt",
+        Strength = 35,
+        Durability = 15,
+        Fruit = 0
+    }
+}
+
+--------------------------------------------------
+-- STAT PRIORITY (CHANGE THESE TO FIT YOUR BUILD)
+--------------------------------------------------
+
+local StatWeights = {
+    Strength = 1.0,
+    Durability = 1.0,
+    Fruit = 1.0
+}
+
+--------------------------------------------------
+-- SCORE CALCULATION
+--------------------------------------------------
+
+local function GetScore(item)
+    return
+        (item.Strength or 0) * StatWeights.Strength +
+        (item.Durability or 0) * StatWeights.Durability +
+        (item.Fruit or 0) * StatWeights.Fruit
+end
+
+--------------------------------------------------
+-- SORT ACCESSORIES BY BEST SCORE
+--------------------------------------------------
+
+table.sort(Accessories, function(a, b)
+    return GetScore(a) > GetScore(b)
+end)
+
+----------------
